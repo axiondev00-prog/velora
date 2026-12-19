@@ -1,0 +1,387 @@
+
+/* ==========================================
+   VELORA NAVBAR
+========================================== */
+
+.navbar-wrapper {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  background: rgba(234, 240, 233, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid rgba(49, 92, 69, 0.12);
+  box-shadow: 0 4px 20px rgba(35, 69, 50, 0.06);
+
+  transition: background 0.3s ease;
+}
+
+/* ==========================================
+   ANNOUNCEMENT BAR
+========================================== */
+
+.announcement-bar {
+  width: 100%;
+  min-height: 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px 15px;
+
+  background: #234532;
+  color: #ffffff;
+  text-align: center;
+}
+
+.announcement-bar p {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+}
+
+/* ==========================================
+   MAIN NAVBAR
+========================================== */
+
+.navbar {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 68px;
+
+  margin: 0 auto;
+  padding: 0 6%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  position: relative;
+  background: transparent;
+}
+
+/* ==========================================
+   LOGO
+========================================== */
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.navbar-logo img {
+  display: block;
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==========================================
+   NAVIGATION LINKS
+========================================== */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.nav-links a {
+  position: relative;
+  padding: 8px 0;
+
+  color: #234532;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+
+  width: 0;
+  height: 2px;
+
+  left: 0;
+  bottom: 0;
+
+  background: #B08B57;
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: #B08B57;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ==========================================
+   NAVBAR ACTIONS
+========================================== */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   BECOME A SELLER BUTTON
+========================================== */
+
+.seller-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  
+
+  padding: 12px 20px;
+
+  border: 1px solid #315C45;
+  border-radius: 30px;
+
+  background: #315C45;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition: all 0.3s ease;
+}
+
+.seller-button:hover {
+  background: #234532;
+  border-color: #234532;
+  transform: translateY(-2px);
+
+  box-shadow: 0 6px 15px rgba(35, 69, 50, 0.18);
+}
+
+.seller-arrow {
+  font-size: 15px;
+  transition: transform 0.3s ease;
+}
+
+.seller-button:hover .seller-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================
+   MOBILE MENU BUTTON
+========================================== */
+
+.menu-toggle {
+  display: none;
+
+  width: 25px;
+  height: 23px;
+  padding: 2px 0;
+
+  flex-direction: column;
+  justify-content: space-between;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 100%;
+  height: 2px;
+
+  display: block;
+
+  border-radius: 5px;
+  background: #234532;
+
+  transition: all 0.3s ease;
+}
+
+.menu-toggle.open span:first-child {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.open span:last-child {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1050px) {
+  .navbar {
+    padding: 0 4%;
+    gap: 18px;
+  }
+
+  .nav-links {
+    gap: 19px;
+  }
+
+  .seller-button {
+    padding: 11px 16px;
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .navbar {
+    min-height: 62px;
+    padding: 0 5%;
+    gap: 15px;
+  }
+
+  .navbar-logo img {
+    width: 90px;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+
+    padding: 12px 5% 20px;
+
+    background: rgba(234, 240, 233, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-top: 1px solid rgba(49, 92, 69, 0.12);
+    box-shadow: 0 12px 20px rgba(35, 69, 50, 0.08);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(49, 92, 69, 0.1);
+    font-size: 13px;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 15px;
+  }
+
+  .seller-button {
+    padding: 10px 15px;
+    font-size: 11px;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .announcement-bar {
+    min-height: 24px;
+    padding: 4px 10px;
+  }
+
+  .announcement-bar p {
+    font-size: 9px;
+    letter-spacing: 0.2px;
+  }
+
+  .navbar {
+    min-height: 57px;
+    padding: 0 4%;
+  }
+
+  .navbar-logo img {
+    width: 82px;
+  }
+
+  .navbar-actions {
+    gap: 12px;
+  }
+
+  .seller-button {
+    padding: 9px 12px;
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .seller-arrow {
+    font-size: 13px;
+  }
+
+  .menu-toggle {
+    width: 22px;
+    height: 21px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.navbar a:focus-visible,
+.navbar button:focus-visible {
+  outline: 2px solid #D6B98C;
+  outline-offset: 4px;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .navbar-wrapper * {
+    transition: none !important;
+  }
+}
+
+
+
+.seller-button {
+  text-decoration: none;
+}

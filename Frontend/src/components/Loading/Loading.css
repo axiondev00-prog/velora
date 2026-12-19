@@ -1,0 +1,214 @@
+
+.velora-loader {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: #F7F6F0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+  overflow: hidden;
+  animation: loaderAppear 0.25s ease;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* VELORA LOGO EMBLEM */
+
+.loader-emblem {
+  width: 105px;
+  height: 105px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.loader-v {
+  font-family: Georgia, serif;
+  font-size: 76px;
+  font-weight: bold;
+  color: #315C45;
+  z-index: 2;
+  animation: vGlow 1s ease-in-out infinite;
+}
+
+.loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.ring-one {
+  border: 2px solid transparent;
+  border-top-color: #D6B98C;
+  border-right-color: #D6B98C;
+  animation: ringRotate 0.9s linear infinite;
+}
+
+.ring-two {
+  inset: 9px;
+  border: 1px solid transparent;
+  border-bottom-color: #315C45;
+  border-left-color: #315C45;
+  animation: ringRotateReverse 1.2s linear infinite;
+}
+
+.loader-star {
+  position: absolute;
+  top: -5px;
+  right: 5px;
+  color: #D6B98C;
+  font-size: 20px;
+  animation: starGlow 0.8s ease-in-out infinite alternate;
+}
+
+/* BRAND NAME */
+
+.loader-brand {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  color: #315C45;
+  margin: 0;
+  animation: textReveal 0.7s ease;
+}
+
+.loader-tagline {
+  color: #92988F;
+  font-size: 9px;
+  letter-spacing: 4px;
+  margin-top: 12px;
+}
+
+/* PROGRESS LINE */
+
+.loader-progress {
+  width: 155px;
+  height: 2px;
+  background: #E5E8E2;
+  margin-top: 32px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.loader-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #315C45,
+    #D6B98C,
+    #315C45
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: progressFill 1s ease-in-out forwards;
+}
+
+/* LOADING TEXT */
+
+.loader-text {
+  color: #92988F;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-top: 17px;
+}
+
+.loader-dots {
+  animation: dotsBlink 0.8s infinite;
+}
+
+/* ANIMATIONS */
+
+@keyframes ringRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringRotateReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes vGlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes starGlow {
+  from {
+    opacity: 0.4;
+    transform: scale(0.8) rotate(0deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.2) rotate(45deg);
+  }
+}
+
+@keyframes progressFill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes textReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dotsBlink {
+  0%, 100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes loaderAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velora-loader *,
+  .velora-loader *::before,
+  .velora-loader *::after {
+    animation: none !important;
+  }
+}

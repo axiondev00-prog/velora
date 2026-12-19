@@ -1,0 +1,464 @@
+
+/* ==========================================
+   BECOME A SELLER PAGE
+========================================== */
+
+.seller-page {
+  width: 100%;
+  background: var(--cream);
+  color: var(--text-primary);
+}
+
+/* ==========================================
+   HERO
+========================================== */
+
+.seller-hero {
+  min-height: 330px;
+  padding: 75px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(214,185,140,.15), transparent 30%),
+    linear-gradient(135deg, #234532, #315c45);
+
+  color: white;
+}
+
+.seller-hero-label {
+  margin-bottom: 18px;
+  color: #e1c69b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.seller-hero h1 {
+  max-width: 750px;
+  margin: 0;
+
+  font-size: clamp(32px, 5vw, 55px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.seller-hero h1 span {
+  display: block;
+  color: #e1c69b;
+}
+
+.seller-hero p {
+  max-width: 560px;
+  margin: 20px 0 0;
+
+  color: rgba(255,255,255,.78);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   FORM SECTION
+========================================== */
+
+.seller-form-section {
+  width: 100%;
+  max-width: 1000px;
+
+  margin: 0 auto;
+  padding: 65px 25px 85px;
+}
+
+.seller-form-heading {
+  max-width: 650px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.seller-form-heading > span {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.seller-form-heading h2 {
+  margin: 12px 0;
+  color: var(--text-primary);
+  font-size: clamp(25px, 4vw, 35px);
+}
+
+.seller-form-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   FORM CONTAINER
+========================================== */
+
+.seller-form {
+  padding: 38px;
+
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  box-shadow: var(--shadow-md);
+}
+
+.seller-form-group {
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ==========================================
+   SECTION TITLES
+========================================== */
+
+.seller-section-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.seller-section-title > span {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.seller-section-title h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 17px;
+}
+
+/* ==========================================
+   FORM GRID
+========================================== */
+
+.seller-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+}
+
+.seller-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.seller-full-field {
+  grid-column: 1 / -1;
+}
+
+.seller-field label:not(.seller-upload-box) {
+  margin-bottom: 9px;
+
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ==========================================
+   INPUTS
+========================================== */
+
+.seller-field input:not([type="file"]),
+.seller-field select,
+.seller-field textarea {
+  width: 100%;
+  min-width: 0;
+
+  padding: 13px 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  background: #fafbf9;
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 13px;
+
+  outline: none;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.seller-field input:focus,
+.seller-field select:focus,
+.seller-field textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(49,92,69,.08);
+}
+
+.seller-field input::placeholder,
+.seller-field textarea::placeholder {
+  color: #a4aaa2;
+}
+
+.seller-field textarea {
+  resize: vertical;
+  min-height: 105px;
+  line-height: 1.6;
+}
+
+.seller-field select {
+  cursor: pointer;
+}
+
+/* ==========================================
+   IMAGE UPLOAD
+========================================== */
+
+.seller-upload-box {
+  min-height: 150px;
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border: 1.5px dashed #b9c8ba;
+  border-radius: 10px;
+
+  background: #f8faf7;
+  text-align: center;
+
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.seller-upload-box:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.seller-upload-icon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+
+  font-size: 25px;
+}
+
+.seller-upload-box strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.seller-upload-box small {
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+/* ==========================================
+   AGREEMENT
+========================================== */
+
+.seller-agreement {
+  margin-bottom: 22px;
+}
+
+.seller-agreement label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+
+  cursor: pointer;
+}
+
+.seller-agreement input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+.seller-submit-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: var(--primary);
+  color: white;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.seller-submit-btn:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.seller-submit-btn:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+
+.seller-submit-btn span {
+  font-size: 17px;
+}
+
+/* ==========================================
+   STATUS MESSAGE
+========================================== */
+
+.seller-message {
+  padding: 13px 15px;
+  margin-bottom: 18px;
+
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.seller-message.success {
+  background: #eaf5ed;
+  color: #25643b;
+  border: 1px solid #c9e5d0;
+}
+
+.seller-message.error {
+  background: #fff0ef;
+  color: #b73535;
+  border: 1px solid #f0cfcb;
+}
+
+.seller-form-note {
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--text-light);
+  font-size: 11px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 768px) {
+  .seller-hero {
+    min-height: 290px;
+    padding: 60px 20px;
+  }
+
+  .seller-form-section {
+    padding: 50px 20px 65px;
+  }
+
+  .seller-form {
+    padding: 28px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 550px) {
+  .seller-hero {
+    min-height: 260px;
+    padding: 48px 20px;
+  }
+
+  .seller-hero p {
+    font-size: 12px;
+  }
+
+  .seller-form-section {
+    padding: 40px 14px 50px;
+  }
+
+  .seller-form-heading {
+    margin-bottom: 28px;
+  }
+
+  .seller-form {
+    padding: 23px 17px;
+    border-radius: 13px;
+  }
+
+  .seller-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .seller-full-field {
+    grid-column: auto;
+  }
+
+  .seller-section-title h3 {
+    font-size: 15px;
+  }
+
+  .seller-form-group {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+  }
+
+  .seller-field input:not([type="file"]),
+  .seller-field select,
+  .seller-field textarea {
+    font-size: 12px;
+  }
+}

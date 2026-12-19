@@ -1,0 +1,259 @@
+
+.categories-section {
+  width: 100%;
+  padding: 90px 6%;
+  background: var(--background);
+}
+
+.categories-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* HEADING */
+
+.categories-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.categories-label {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.categories-heading h2 {
+  color: var(--text-primary);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.categories-heading h2 span {
+  color: var(--primary);
+}
+
+.categories-heading p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.categories-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  padding-bottom: 5px;
+  transition: var(--transition);
+}
+
+.categories-view-all:hover {
+  color: var(--secondary);
+  gap: 15px;
+}
+
+/* CATEGORY GRID */
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+/* CATEGORY CARD */
+
+.category-card {
+  position: relative;
+  display: block;
+  height: 360px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  background: #dfe4dc;
+  box-shadow: var(--shadow-sm);
+  isolation: isolate;
+}
+
+.category-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.category-card:hover .category-image {
+  transform: scale(1.08);
+}
+
+/* IMAGE OVERLAY */
+
+.category-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(15, 30, 20, 0.85) 0%,
+    rgba(15, 30, 20, 0.25) 50%,
+    rgba(15, 30, 20, 0.02) 100%
+  );
+  transition: background 0.3s ease;
+}
+
+.category-card:hover .category-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(15, 30, 20, 0.92) 0%,
+    rgba(15, 30, 20, 0.35) 60%,
+    rgba(15, 30, 20, 0.08) 100%
+  );
+}
+
+/* CATEGORY CONTENT */
+
+.category-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 25px;
+  color: var(--white);
+}
+
+.category-description {
+  display: block;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  margin-bottom: 7px;
+  letter-spacing: 0.5px;
+}
+
+.category-content h3 {
+  color: var(--white);
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.category-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  color: var(--white);
+  font-size: 20px;
+  transition: var(--transition);
+}
+
+.category-card:hover .category-arrow {
+  background: var(--white);
+  color: var(--primary);
+  transform: rotate(45deg);
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+  .categories-section {
+    padding: 70px 5%;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .category-card {
+    height: 330px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .categories-section {
+    padding: 55px 5%;
+  }
+
+  .categories-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 25px;
+  }
+
+  .categories-heading p {
+    font-size: 14px;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .category-card {
+    height: 235px;
+    border-radius: 10px;
+  }
+
+  .category-content {
+    padding: 13px;
+  }
+
+  .category-description {
+    font-size: 10px;
+  }
+
+  .category-content h3 {
+    font-size: 16px;
+  }
+
+  .category-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .category-card {
+    height: 205px;
+  }
+
+  .category-content {
+    padding: 10px;
+  }
+
+  .category-content h3 {
+    font-size: 14px;
+  }
+
+  .category-arrow {
+    width: 26px;
+    height: 26px;
+  }
+}

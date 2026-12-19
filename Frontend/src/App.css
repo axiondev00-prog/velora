@@ -1,0 +1,68 @@
+
+:root {
+  /* Brand colors */
+  --primary: #15803D;
+  --primary-dark: #14532D;
+  --secondary: #22C55E;
+  --accent: #4ADE80;
+
+  /* Backgrounds */
+  --background: #FFFFFF;
+  --background-soft: #F7FAF7;
+  --background-green: #DCFCE7;
+
+  /* Text */
+  --text-primary: #171717;
+  --text-secondary: #737373;
+  --text-light: #A3A3A3;
+
+  /* Borders */
+  --border: #E5E7EB;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #14532D,
+    #15803D,
+    #4ADE80
+  );
+
+  /* Typography */
+  --font-primary: "Inter", sans-serif;
+  --font-heading: "Playfair Display", serif;
+
+  /* Font sizes */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 48px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.10);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,0.14);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.35s ease;
+}

@@ -1,0 +1,232 @@
+
+/* =========================================================
+   VELORA MOTION SYSTEM
+   Editorial, premium movement — expressive without feeling busy.
+========================================================= */
+
+:root {
+  --motion-ease: cubic-bezier(.2,.75,.25,1);
+  --motion-spring: cubic-bezier(.18,1,.32,1);
+}
+
+/* A little depth and atmosphere across the whole experience */
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+main, .products-page, .categories-page, .about-page, .contact-page,
+.seller-page, .cart-page, .checkout-page, .profile-page {
+  animation: velora-page-enter .75s var(--motion-ease) both;
+}
+@keyframes velora-page-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Navigation: soft glass, animated underline and responsive lift */
+.navbar-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: box-shadow .4s ease, background .4s ease;
+}
+.navbar-logo img { transition: transform .55s var(--motion-spring), filter .4s ease; }
+.navbar-logo:hover img { transform: translateY(-2px) scale(1.035); }
+.nav-links a { position: relative; transition: color .3s ease, transform .3s ease; }
+.nav-links a::after {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .42s var(--motion-spring);
+}
+.nav-links a:hover { transform: translateY(-2px); }
+.nav-links a:hover::after, .nav-links a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.seller-button, .hero-btn-primary, .hero-btn-secondary, .view-product-btn,
+.newsletter-form button, .product-order-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform .35s var(--motion-spring), box-shadow .35s ease,
+    background .3s ease, color .3s ease;
+}
+.seller-button::before, .hero-btn-primary::before, .hero-btn-secondary::before,
+.view-product-btn::before, .newsletter-form button::before,
+.product-order-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.22) 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform .75s var(--motion-ease);
+}
+.seller-button:hover::before, .hero-btn-primary:hover::before,
+.hero-btn-secondary:hover::before, .view-product-btn:hover::before,
+.newsletter-form button:hover::before, .product-order-btn:hover::before {
+  transform: translateX(130%);
+}
+.seller-button:hover, .hero-btn-primary:hover, .hero-btn-secondary:hover,
+.view-product-btn:hover, .newsletter-form button:hover, .product-order-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(16,44,33,.18);
+}
+
+/* Hero: slow cinematic image movement + floating editorial details */
+.hero-section { isolation: isolate; }
+.hero-section::before {
+  content: "";
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  top: -240px;
+  left: -180px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,163,107,.13), transparent 68%);
+  animation: velora-glow-drift 13s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.hero-image-wrapper { perspective: 1000px; }
+.hero-image {
+  animation: velora-image-breathe 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero-image-bg { animation: velora-bg-drift 9s ease-in-out infinite alternate; }
+.hero-image-badge {
+  animation: velora-float 5.5s ease-in-out infinite;
+  transition: transform .45s var(--motion-spring), box-shadow .45s ease;
+}
+.hero-image-badge:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 24px 55px rgba(20,40,26,.17); }
+.hero-label-line { transform-origin: left; animation: velora-line-grow .9s .25s var(--motion-spring) both; }
+.hero-content h1 { animation: velora-heading-reveal .9s .08s var(--motion-spring) both; }
+.hero-description { animation: velora-fade-up .8s .24s both; }
+.hero-buttons { animation: velora-fade-up .8s .35s both; }
+.hero-stats { animation: velora-fade-up .8s .48s both; }
+.hero-image-caption span { animation: velora-fade-up .8s .7s both; }
+@keyframes velora-heading-reveal {
+  from { opacity: 0; transform: translateY(30px); clip-path: inset(0 0 35% 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+}
+@keyframes velora-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes velora-line-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes velora-image-breathe { from { transform: scale(1) translateY(0); } to { transform: scale(1.045) translateY(-5px); } }
+@keyframes velora-bg-drift { from { transform: translate(0,0); } to { transform: translate(10px,-12px); } }
+@keyframes velora-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes velora-glow-drift { from { transform: translate(0,0) scale(.9); } to { transform: translate(80px,55px) scale(1.15); } }
+
+/* Scroll reveal: richer easing and directional depth */
+.scroll-reveal {
+  transition: opacity .9s ease, transform .9s var(--motion-spring), filter .9s ease;
+  filter: blur(3px);
+  will-change: opacity, transform;
+}
+.scroll-reveal.revealed { filter: blur(0); }
+.reveal-up { transform: translateY(48px) scale(.985); }
+.reveal-down { transform: translateY(-38px) scale(.99); }
+.reveal-left { transform: translateX(-45px) rotateY(3deg); }
+.reveal-right { transform: translateX(45px) rotateY(-3deg); }
+.reveal-zoom { transform: scale(.92); }
+
+/* Category cards: image parallax-like zoom, overlay and content rise */
+.category-card {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition: transform .55s var(--motion-spring), box-shadow .55s ease;
+}
+.category-card .category-content { transition: transform .55s var(--motion-spring); }
+.category-card:hover { transform: translateY(-9px); box-shadow: 0 24px 48px rgba(18,43,29,.16); }
+.category-card:hover .category-content { transform: translateY(-5px); }
+.category-card .category-image { will-change: transform; }
+
+/* Product cards: entrance cascade, premium hover lift and image zoom */
+.products-grid .product-card, .product-grid .product-card {
+  animation: velora-card-enter .7s var(--motion-spring) both;
+}
+.products-grid .product-card:nth-child(2), .product-grid .product-card:nth-child(2) { animation-delay: .06s; }
+.products-grid .product-card:nth-child(3), .product-grid .product-card:nth-child(3) { animation-delay: .12s; }
+.products-grid .product-card:nth-child(4), .product-grid .product-card:nth-child(4) { animation-delay: .18s; }
+.products-grid .product-card:nth-child(5), .product-grid .product-card:nth-child(5) { animation-delay: .24s; }
+.products-grid .product-card:nth-child(6), .product-grid .product-card:nth-child(6) { animation-delay: .30s; }
+@keyframes velora-card-enter {
+  from { opacity: 0; transform: translateY(24px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.product-card {
+  transform: translateZ(0);
+  transition: transform .5s var(--motion-spring), box-shadow .5s ease, border-color .4s ease;
+}
+.product-card:hover { transform: translateY(-10px) scale(1.012); }
+.product-image-wrapper { overflow: hidden; }
+.product-image { transition: transform .85s var(--motion-ease), filter .6s ease; }
+.product-card:hover .product-image { transform: scale(1.09); filter: saturate(1.08); }
+.product-wishlist { transition: transform .35s var(--motion-spring), background .3s ease, color .3s ease; }
+.product-wishlist:hover { transform: scale(1.13) rotate(-8deg); }
+
+/* Section headings and editorial elements */
+.categories-heading h2, .product-grid-heading h2, .products-heading h1 {
+  text-wrap: balance;
+}
+.categories-view-all, .products-breadcrumb a { transition: color .3s ease, letter-spacing .3s ease; }
+.categories-view-all:hover { letter-spacing: .08em; }
+.velora-value-strip > div { transition: transform .4s var(--motion-spring); }
+.velora-value-strip > div:hover { transform: translateY(-5px); }
+
+/* Newsletter and footer details */
+.newsletter-container { position: relative; isolation: isolate; }
+.newsletter-decoration { animation: velora-float 8s ease-in-out infinite; }
+.newsletter-form:focus-within { border-color: rgba(255,255,255,.8); box-shadow: 0 0 0 4px rgba(255,255,255,.08); }
+.footer-links a { transition: color .3s ease, transform .3s var(--motion-spring); }
+.footer-logo img { transition: transform .5s var(--motion-spring); }
+.footer-logo:hover img { transform: translateY(-4px); }
+
+/* Forms: clear focus feedback and subtle lift */
+input, textarea, select {
+  transition: border-color .3s ease, box-shadow .3s ease, background .3s ease;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--secondary) !important;
+  box-shadow: 0 0 0 4px rgba(196,163,107,.14);
+}
+form button:hover { transform: translateY(-2px); }
+
+/* Dialogs and overlays */
+.product-modal-overlay, .order-options-overlay {
+  animation: velora-overlay-in .3s ease both;
+}
+.product-modal, .order-options-modal {
+  animation: velora-dialog-in .55s var(--motion-spring) both;
+}
+.order-option { transition: transform .4s var(--motion-spring), box-shadow .4s ease, border-color .3s ease; }
+.order-option:hover { transform: translateY(-5px) scale(1.015); }
+@keyframes velora-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes velora-dialog-in {
+  from { opacity: 0; transform: translateY(24px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Loading screen: smooth, purposeful motion */
+.loading-logo, .loader-logo, .loading-content img { animation: velora-loader-pulse 2.1s ease-in-out infinite; }
+@keyframes velora-loader-pulse { 0%,100% { transform: scale(1); opacity: .82; } 50% { transform: scale(1.045); opacity: 1; } }
+
+/* Small tactile response for interactive elements */
+button:active, .seller-button:active, .hero-btn-primary:active,
+.hero-btn-secondary:active, .view-product-btn:active { transform: scale(.97); }
+a, button, [role="button"] { -webkit-tap-highlight-color: transparent; }
+
+/* Avoid animation overload on small screens and respect system preferences */
+@media (max-width: 768px) {
+  .hero-image { animation-duration: 20s; }
+  .hero-image-badge { animation-duration: 7s; }
+  .product-card:hover, .category-card:hover { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .scroll-reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+}

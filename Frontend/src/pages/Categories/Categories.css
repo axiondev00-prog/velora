@@ -1,0 +1,269 @@
+
+.category-page {
+  min-height: 70vh;
+  background: var(--cream);
+  padding: 35px 6% 80px;
+}
+
+.category-page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* BREADCRUMB */
+
+.category-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 45px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.category-breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.category-breadcrumb a:hover {
+  color: var(--primary);
+}
+
+/* HEADER */
+
+.category-page-header {
+  text-align: center;
+  padding: 35px 15px 65px;
+}
+
+.category-page-label {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.category-page-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 18px 0;
+}
+
+.category-main-icon {
+  font-size: 42px;
+}
+
+.category-page-title h1 {
+  color: var(--text-primary);
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 0;
+  font-weight: 750;
+}
+
+.category-page-header p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+/* SUBCATEGORY HEADING */
+
+.subcategory-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.subcategory-heading span {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.subcategory-heading h2 {
+  color: var(--text-primary);
+  font-size: 25px;
+  margin: 9px 0 0;
+}
+
+.subcategory-heading p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* SUBCATEGORY GRID */
+
+.subcategory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.subcategory-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 23px 20px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.subcategory-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.subcategory-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: var(--primary-light);
+  font-size: 27px;
+}
+
+.subcategory-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.subcategory-info h3 {
+  color: var(--text-primary);
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.subcategory-info span {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.subcategory-arrow {
+  color: var(--primary);
+  font-size: 19px;
+  transition: var(--transition);
+}
+
+.subcategory-card:hover .subcategory-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* BACK LINK */
+
+.category-back {
+  margin-top: 50px;
+}
+
+.category-back a {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.category-back a:hover {
+  color: var(--primary-dark);
+}
+
+/* NOT FOUND */
+
+.category-not-found {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  background: var(--cream);
+}
+
+.category-not-found h2 {
+  color: var(--text-primary);
+}
+
+.category-not-found p {
+  color: var(--text-secondary);
+}
+
+.category-not-found a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .subcategory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .category-page {
+    padding: 25px 5% 60px;
+  }
+
+  .category-breadcrumb {
+    margin-bottom: 25px;
+  }
+
+  .category-page-header {
+    padding: 30px 5px 45px;
+  }
+
+  .category-main-icon {
+    font-size: 32px;
+  }
+
+  .category-page-header p {
+    font-size: 13px;
+  }
+
+  .subcategory-heading {
+    display: block;
+  }
+
+  .subcategory-heading h2 {
+    font-size: 21px;
+  }
+
+  .subcategory-heading p {
+    margin-top: 8px;
+  }
+
+  .subcategory-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .subcategory-card {
+    padding: 17px;
+  }
+
+  .subcategory-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 23px;
+  }
+}

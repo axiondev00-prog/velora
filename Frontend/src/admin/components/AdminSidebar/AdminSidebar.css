@@ -1,0 +1,146 @@
+
+.admin-sidebar {
+  width: 260px;
+  min-width: 260px;
+  min-height: 100vh;
+  background: #234532;
+  color: #fff;
+  padding: 30px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-brand {
+  padding: 0 12px 38px;
+}
+
+.admin-brand h2 {
+  font-size: 28px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.admin-brand h2 span {
+  color: #D6B98C;
+}
+
+.admin-brand p {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a8b8ac;
+  margin-top: 7px;
+}
+
+.admin-sidebar-label {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  color: #91a597;
+  padding: 0 12px;
+  margin-bottom: 14px;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  color: #c3d0c7;
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 9px;
+  transition: all 0.25s ease;
+}
+
+.admin-nav-link:hover {
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+.admin-nav-link.active {
+  background: #D6B98C;
+  color: #234532;
+  font-weight: 700;
+}
+
+.admin-nav-icon {
+  width: 22px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.admin-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 30px;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 10px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.admin-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #D6B98C;
+  color: #234532;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.admin-profile h4 {
+  font-size: 12px;
+  margin: 0 0 4px;
+}
+
+.admin-profile p {
+  font-size: 10px;
+  color: #a8b8ac;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .admin-sidebar {
+    width: 75px;
+    min-width: 75px;
+    padding: 25px 10px;
+  }
+
+  .admin-brand {
+    padding: 0 0 35px;
+    text-align: center;
+  }
+
+  .admin-brand h2 {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+
+  .admin-brand p,
+  .admin-sidebar-label,
+  .admin-nav-link span:last-child,
+  .admin-profile > div:last-child {
+    display: none;
+  }
+
+  .admin-nav-link {
+    justify-content: center;
+    padding: 14px 5px;
+  }
+
+  .admin-profile {
+    justify-content: center;
+    padding: 15px 0;
+  }
+}

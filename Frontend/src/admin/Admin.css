@@ -1,0 +1,54 @@
+
+/* VELORA ADMIN GLOBAL STYLES */
+
+.admin-layout,
+.admin-layout * {
+  box-sizing: border-box;
+}
+
+.admin-layout {
+  min-height: 100vh;
+  background: #f7f6f0;
+  color: #242824;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.admin-layout button,
+.admin-layout input,
+.admin-layout select,
+.admin-layout textarea {
+  font-family: inherit;
+}
+
+.admin-layout button {
+  transition: 0.3s ease;
+}
+
+.admin-content {
+  min-width: 0;
+}
+
+.admin-content h1,
+.admin-content h2,
+.admin-content h3,
+.admin-content p {
+  overflow-wrap: anywhere;
+}
+
+.admin-content button:focus-visible,
+.admin-content input:focus-visible,
+.admin-content select:focus-visible,
+.admin-content textarea:focus-visible {
+  outline: 2px solid #315c45;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-layout *,
+  .admin-layout *::before,
+  .admin-layout *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

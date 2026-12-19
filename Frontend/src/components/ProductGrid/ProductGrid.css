@@ -1,0 +1,217 @@
+
+/* =========================================
+   VELORA PRODUCT COLLECTION
+========================================= */
+
+.product-grid-section {
+  width: 100%;
+  padding: 80px 6%;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.product-grid-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.product-grid-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+
+.product-grid-label {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  margin-bottom: 12px;
+}
+
+.product-grid-heading h2 {
+  color: var(--text-primary);
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.product-grid-heading p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* =========================================
+   NORMAL PRODUCT GRID
+========================================= */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+/* =========================================
+   HORIZONTAL PRODUCT SLIDER
+========================================= */
+
+.products-grid-horizontal {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch;
+
+  width: 100%;
+  gap: 20px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 8px 3px 22px;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--primary-light);
+
+  cursor: grab;
+}
+
+.products-grid-horizontal:active {
+  cursor: grabbing;
+}
+
+.products-grid-horizontal > * {
+  flex: 0 0 255px;
+  width: 255px;
+  min-width: 255px;
+
+  scroll-snap-align: start;
+}
+
+/* Chrome, Safari and Edge scrollbar */
+
+.products-grid-horizontal::-webkit-scrollbar {
+  height: 6px;
+}
+
+.products-grid-horizontal::-webkit-scrollbar-track {
+  background: var(--primary-light);
+  border-radius: 20px;
+}
+
+.products-grid-horizontal::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 20px;
+}
+
+.products-grid-horizontal::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark);
+}
+
+/* =========================================
+   EMPTY PRODUCTS
+========================================= */
+
+.no-products {
+  width: 100%;
+  padding: 45px 20px;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  font-size: 14px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .product-grid-section {
+    padding: 65px 5%;
+  }
+
+  .products-grid:not(.products-grid-horizontal) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .products-grid-horizontal > * {
+    flex-basis: 235px;
+    width: 235px;
+    min-width: 235px;
+  }
+}
+
+/* =========================================
+   SMALL TABLET
+========================================= */
+
+@media (max-width: 700px) {
+  .products-grid:not(.products-grid-horizontal) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .product-grid-heading {
+    margin-bottom: 25px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .product-grid-section {
+    padding: 48px 4%;
+  }
+
+  .product-grid-heading h2 {
+    font-size: 27px;
+  }
+
+  .product-grid-heading p {
+    font-size: 12px;
+  }
+
+  .products-grid:not(.products-grid-horizontal) {
+    gap: 11px;
+  }
+
+  .products-grid-horizontal {
+    gap: 14px;
+    padding-bottom: 18px;
+  }
+
+  .products-grid-horizontal > * {
+    flex-basis: 205px;
+    width: 205px;
+    min-width: 205px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .products-grid-horizontal {
+    scroll-behavior: auto;
+  }
+}
