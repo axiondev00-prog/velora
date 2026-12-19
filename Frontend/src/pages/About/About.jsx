@@ -49,7 +49,7 @@ function About() {
             <p className="footer-creator">
               Designed & Developed by{" "}
               <a
-                href="https://axion-flame.vercel.app/"
+                href="https://devaxion.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
